@@ -4,15 +4,15 @@ Repositório de estudo hands-on de Kubernetes, documentando **o quê**, **por qu
 
 ## Roadmap
 
-| # | Etapa | Status |
-|---|-------|--------|
-| 1 | [Fundamentos](01-fundamentos/) | 🔄 Em andamento |
-| 2 | [Configuração & Estado](02-configuracao-estado/) | ⏳ |
-| 3 | [Tráfego & Exposição](03-trafego-exposicao/) | ⏳ |
-| 4 | [Confiabilidade](04-confiabilidade/) | ⏳ |
-| 5 | [Observabilidade](05-observabilidade/) | ⏳ |
-| 6 | [Operações Avançadas](06-operacoes-avancadas/) | ⏳ |
-| 7 | [Cluster Real](07-cluster-real/) | ⏳ |
+| # | Etapa | Tópicos-chave | Status |
+|---|-------|---------------|--------|
+| 1 | [Fundamentos](01-fundamentos/) | Pods, Deployments, Services, Namespaces, Probes, Troubleshooting | 🔄 Em andamento |
+| 2 | [Configuração & Estado](02-configuracao-estado/) | ConfigMaps, Secrets, PV/PVC, StatefulSets, Jobs, DaemonSets | ⏳ |
+| 3 | [Tráfego & Exposição](03-trafego-exposicao/) | Ingress, CoreDNS, Network Policies | ⏳ |
+| 4 | [Confiabilidade](04-confiabilidade/) | Resources, HPA, PDB, Affinity, QoS, SecurityContext | ⏳ |
+| 5 | [Observabilidade](05-observabilidade/) | Prometheus, Loki, OTel, Grafana | ⏳ |
+| 6 | [Operações Avançadas](06-operacoes-avancadas/) | Helm, Kustomize, RBAC, ServiceAccounts, Admission Controllers, GitOps conceitual | ⏳ |
+| 7 | [Cluster Real](07-cluster-real/) | Cloud (EKS/GKE), GitOps (ArgoCD/Flux), Argo Rollouts | ⏳ |
 
 ## Estrutura de cada etapa
 
