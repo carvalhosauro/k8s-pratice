@@ -29,6 +29,32 @@
   - **LoadBalancer**: provisiona LB externo na cloud. Produção
   - **ExternalName**: alias DNS pra serviço externo
 
+### Namespaces
+- Isolamento lógico dentro do cluster
+- Cada namespace = escopo pra nomes de recursos (dois Services com mesmo nome em namespaces diferentes = OK)
+- Usos: separar ambientes (dev/staging/prod), times, ou domínios
+- `default`: onde tudo vai se você não especificar
+- `kube-system`: componentes do K8s (CoreDNS, kube-proxy, etc)
+- `kube-public`: recursos acessíveis sem autenticação
+- Resource Quotas por namespace: limitar quanto cada time pode consumir
+- RBAC scoped por namespace: time A não mexe nos recursos do time B
+
+### Probes (Liveness, Readiness, Startup)
+- **Liveness**: container tá vivo? Se falhar → K8s mata e recria (restart)
+- **Readiness**: container tá pronto pra receber tráfego? Se falhar → Service remove do pool de endpoints
+- **Startup**: container ainda tá iniciando? Enquanto não passar → liveness/readiness desativadas
+- Sem probes = K8s cego. Manda tráfego pra Pod em crash, não reinicia Pod travado
+- Tipos: httpGet (mais comum), tcpSocket, exec (roda comando)
+- **Obrigatório em produção**
+
+### Troubleshooting Patterns
+- **CrashLoopBackOff**: container crasha repetidamente. Checar logs (`kubectl logs --previous`)
+- **ImagePullBackOff**: imagem não encontrada ou sem credenciais. Checar nome/tag e imagePullSecrets
+- **Pending**: scheduler não consegue alocar. Falta recurso ou nodeSelector impossível
+- **OOMKilled**: container excedeu limit de memória. Aumentar limit ou otimizar app
+- **CreateContainerConfigError**: ConfigMap/Secret referenciado não existe
+- Fluxo de debug: `get pods` → `describe pod` → `logs` → `exec`
+
 ### Labels, Selectors e Annotations
 - **Labels**: key-value pra seleção e agrupamento. A cola do K8s — tudo se conecta via labels
 - **Selectors**: como Services encontram Pods, como Deployments gerenciam Pods
@@ -56,3 +82,5 @@ kubectl rollout undo deployment/x   # rollback
 | ClusterIP vs NodePort | Só interno | Acesso externo direto | Dev/teste rápido |
 | apply vs create | Declarativo, idempotente | Imperativo, falha se existe | Quase nunca usar create |
 | RollingUpdate vs Recreate | Zero downtime | Downtime garantido | Só se 2 versões simultâneas quebram |
+| Com probes vs sem probes | K8s sabe estado real do container | K8s assume que tá tudo bem | Nunca rodar sem probes em prod |
+| Namespace único vs múltiplos | Simples | Isolamento, RBAC, quotas | Quando tem múltiplos times/ambientes |
