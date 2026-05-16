@@ -13,6 +13,20 @@
 - PVC: pedido de storage por um Pod
 - StorageClass: provisionamento dinâmico
 
+### Jobs e CronJobs
+- Nem tudo é serviço long-running
+- **Job**: executa até completar (migração, relatório, ETL). Retry configurável
+- **CronJob**: Job agendado (cleanup diário, backup, reports)
+- completions: quantas execuções bem-sucedidas precisa
+- parallelism: quantas rodam simultâneas
+- backoffLimit: quantas falhas antes de desistir
+
+### DaemonSets
+- Garante 1 Pod por nó (ou subset de nós via nodeSelector)
+- Casos: coletor de logs (Fluentd/Fluent Bit), node-exporter (Prometheus), CNI plugin, kube-proxy
+- Quando nó novo entra → DaemonSet cria Pod automaticamente
+- Diferença de Deployment: Deployment roda N réplicas onde scheduler decidir. DaemonSet roda 1 por nó
+
 ### StatefulSets
 - Por que Deployments não servem para bancos de dados
 - Identidade estável (pod-0, pod-1, pod-2)
