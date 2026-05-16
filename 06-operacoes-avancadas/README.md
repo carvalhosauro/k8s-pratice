@@ -17,6 +17,15 @@
 - Role, ClusterRole, RoleBinding, ClusterRoleBinding
 - Princípio de menor privilégio
 - ServiceAccounts: identidade de Pods
+- IRSA (AWS) / Workload Identity (GCP): Pods assumem roles cloud sem credenciais estáticas
+
+### GitOps — Conceito e Filosofia
+- Git como **única fonte de verdade** do estado do cluster
+- Push-based (CI aplica) vs Pull-based (controller no cluster reconcilia)
+- Por que pull-based venceu: não precisa dar credenciais do cluster pro CI
+- Benefícios: audit trail, rollback via git revert, revisão via PR
+- Ferramentas práticas (ArgoCD/Flux) na Etapa 7, mas o conceito vive aqui
+- Trade-off: complexidade inicial alta, mas escala muito melhor que `kubectl apply` manual
 
 ### Admission Controllers e Webhooks
 - Validating vs Mutating webhooks
